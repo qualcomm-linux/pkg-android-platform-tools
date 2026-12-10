@@ -22,6 +22,7 @@ system/Implement-const_iterator-operator.patch
 system/Drop-gki-dependency-from-mkbootimg.patch
 system/gcc-14.patch
 system/add-missing-headers.patch
+system/gcc-16.patch
 development/typos.patch
 adbd/adbd-allow-usb-on-linux.patch
 adbd/adbd-allow-notifying-systemd.patch
