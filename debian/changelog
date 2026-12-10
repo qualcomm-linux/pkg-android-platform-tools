@@ -1,3 +1,10 @@
+android-platform-tools (34.0.5-12qli2~bpo13+1) UNRELEASED; urgency=medium
+
+  * Rebuild for trixie QLI.
+    - d/gbp.conf: use trixie branch.
+
+ -- Christopher Obbard <chris.obbard@oss.qualcomm.com>  Thu, 10 Dec 2026 12:27:30 +0000
+
 android-platform-tools (34.0.5-12qli2) forky; urgency=medium
 
   [ Christopher Obbard ]
