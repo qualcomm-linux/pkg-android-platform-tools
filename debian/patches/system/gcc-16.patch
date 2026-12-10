@@ -1,0 +1,49 @@
+Description: Address FTBFS with GCC 16
+ With GCC 16 and newer glibc, <cstdint> and <climits> are no longer
+ pulled in through other standard headers, so include them explicitly
+ where fixed-width integer types, IOV_MAX and UINT_MAX are used.
+Bug-Debian: https://bugs.debian.org/1132063
+Author: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+
+--- a/system/libbase/hex.cpp
++++ b/system/libbase/hex.cpp
+@@ -16,6 +16,8 @@
+ 
+ #include "android-base/hex.h"
+ 
++#include <cstdint>
++
+ #include "android-base/logging.h"
+ 
+ namespace android {
+--- a/packages/modules/adb/sysdeps/uio.h
++++ b/packages/modules/adb/sysdeps/uio.h
+@@ -19,6 +19,7 @@
+ #include <sys/types.h>
+ 
+ #include <algorithm>
++#include <climits>
+ 
+ #include "adb_unique_fd.h"
+ 
+--- a/system/core/fastboot/super_flash_helper.cpp
++++ b/system/core/fastboot/super_flash_helper.cpp
+@@ -16,6 +16,8 @@
+ 
+ #include "super_flash_helper.h"
+ 
++#include <climits>
++
+ #include <android-base/logging.h>
+ 
+ #include "util.h"
+--- a/system/libziparchive/include/ziparchive/zip_writer.h
++++ b/system/libziparchive/include/ziparchive/zip_writer.h
+@@ -16,6 +16,7 @@
+ 
+ #pragma once
+ 
++#include <cstdint>
+ #include <cstdio>
+ #include <ctime>
+ 
