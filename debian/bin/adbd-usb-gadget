@@ -43,7 +43,8 @@ setup()
     echo "Debian" > strings/0x409/manufacturer
     echo $model > strings/0x409/product
     # Derive the serial number from the machine-id so it's unique
-    echo "$(sha256sum < /etc/machine-id | cut -d' ' -f1)" > strings/0x409/serialnumber
+    # adb on Windows shows "???.." for serial numbers longer than 31 chars
+    echo "$(sha256sum < /etc/machine-id | cut -c1-16)" > strings/0x409/serialnumber
 
     echo "ADB Configuration" > configs/c.1/strings/0x409/configuration
     echo 120 > configs/c.1/MaxPower
