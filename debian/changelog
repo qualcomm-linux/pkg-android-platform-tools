@@ -1,16 +1,16 @@
-android-platform-tools (34.0.5-12qli1~bpo13+2~) UNRELEASED; urgency=medium
+android-platform-tools (34.0.5-12qli2) forky; urgency=medium
 
-  * Unreleased changes
+  [ Christopher Obbard ]
+  * d/patches: fix FTBFS with GCC 16 by including <cstdint> and <climits>
+    explicitly (Debian bug #1132063).
+  * d/system: define HAVE_LINUX_TYPES_LE16 to fix __le64 typedef conflict
+    in libext4_utils with glibc 2.44 (Debian bug #1154027).
+  * adbd-usb-gadget: shorten serial number to 16 characters, as adb on
+    Windows shows longer serial numbers as "???...".
+  * adbd-usb-gadget: use SoC serial for USB serial number, falling back to
+    the machine-id hash, as the machine-id may change on reflash.
 
- -- root <root@e45932097d56>  Wed, 08 Jul 2026 12:40:12 +0000
-
-android-platform-tools (34.0.5-12qli1~bpo13+1) trixie; urgency=medium
-
-  [ Loïc Minier ]
-  * Rebuild for trixie QLI.
-    - d/gbp.conf: use trixie branch.
-
- -- root <root@dbd422bf0784>  Tue, 07 Jul 2026 19:28:59 +0000
+ -- Debusine Action Bot <noreply@bot.invalid>  Thu, 10 Dec 2026 12:17:33 +0000
 
 android-platform-tools (34.0.5-12qli1) forky; urgency=medium
 
