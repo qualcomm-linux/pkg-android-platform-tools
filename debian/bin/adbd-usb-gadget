@@ -34,17 +34,25 @@ setup()
     echo 0x0100 > idProduct
     echo 0x18D1 > idVendor
 
-    model="ADB device"
-    # Update SoC serial number (if available) as USB product string
+    # Use the SoC serial number (if available) as the USB serial number and in
+    # the USB product string
+    serial=""
     if [ -e /sys/devices/soc0/serial_number ]; then
-        model="$(hostname)_SN:$(printf '%x' "$(tr -d ' \n' < /sys/devices/soc0/serial_number)")"
+        serial="$(printf '%x' "$(tr -d '[:space:]' < /sys/devices/soc0/serial_number)" 2>/dev/null)" || serial=""
+    fi
+
+    model="ADB device"
+    if [ -n "${serial}" ] && [ "${serial}" != "0" ]; then
+        model="$(hostname)_SN:${serial}"
+    else
+        # Otherwise derive the serial number from the machine-id
+        # adb on Windows shows "???.." for serial numbers longer than 31 chars
+        serial="$(sha256sum < /etc/machine-id | cut -c1-16)"
     fi
 
     echo "Debian" > strings/0x409/manufacturer
     echo $model > strings/0x409/product
-    # Derive the serial number from the machine-id so it's unique
-    # adb on Windows shows "???.." for serial numbers longer than 31 chars
-    echo "$(sha256sum < /etc/machine-id | cut -c1-16)" > strings/0x409/serialnumber
+    echo $serial > strings/0x409/serialnumber
 
     echo "ADB Configuration" > configs/c.1/strings/0x409/configuration
     echo 120 > configs/c.1/MaxPower
