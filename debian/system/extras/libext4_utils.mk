@@ -26,6 +26,7 @@ CPPFLAGS += \
   -D_LARGEFILE64_SOURCE \
   -DFEC_NO_KLOG \
   -DSQUASHFS_NO_KLOG \
+  -DHAVE_LINUX_TYPES_LE16 \
   -I/usr/include/android \
   -I/usr/include/squashfuse \
   -Isystem/core/libcutils/include \
